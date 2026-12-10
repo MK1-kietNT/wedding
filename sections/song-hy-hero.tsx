@@ -3,8 +3,13 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { COUPLE_PROFILE } from "@/data/wedding";
+import { TextReveal } from "@/components/song-hy/motifs";
 
-export function SongHyHero() {
+interface SongHyHeroProps {
+  isOpened?: boolean;
+}
+
+export function SongHyHero({ isOpened = true }: SongHyHeroProps) {
   return (
     <section className="relative overflow-hidden bg-[#8b0c0c] pb-8">
       {/* Bottom-left & bottom-right translucent 囍 watermarks on red backdrop */}
@@ -24,8 +29,8 @@ export function SongHyHero() {
       {/* Centered Cream "Liễn" Banner with Curved Pointed Bottom */}
       <motion.div
         initial={{ opacity: 0, y: -18 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+        animate={isOpened ? { opacity: 1, y: 0 } : { opacity: 0, y: -18 }}
+        transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
         className="relative mx-auto w-[86%] max-w-[540px]"
       >
         {/* Main cream body */}
@@ -46,39 +51,36 @@ export function SongHyHero() {
 
           {/* Top 3-column header: Chú Rể | 囍 | Cô Dâu */}
           <div className="relative z-10 grid grid-cols-[1fr_auto_1fr] items-center gap-2 text-center">
-            <div>
+            <TextReveal effect="slideInLeft" delay={0.18} trigger={isOpened}>
               <p className="text-[11px] font-medium tracking-wide text-[#990000]/80 md:text-xs">
                 {COUPLE_PROFILE.groom.role}
               </p>
               <p className="mt-1 font-serif text-[13px] font-bold uppercase leading-snug tracking-wide text-[#990000] sm:text-sm md:text-base">
                 {COUPLE_PROFILE.groom.fullName}
               </p>
-            </div>
+            </TextReveal>
 
-            <motion.div
-              initial={{ scale: 0.6, rotate: -15 }}
-              animate={{ scale: 1, rotate: 0 }}
-              transition={{ duration: 0.6, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-              className="mx-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#990000]/25 bg-[#990000]/5 font-serif text-2xl font-bold leading-none text-[#990000]"
-            >
-              囍
-            </motion.div>
+            <TextReveal effect="bounce" delay={0.28} trigger={isOpened}>
+              <div className="mx-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#990000]/25 bg-[#990000]/5 font-serif text-2xl font-bold leading-none text-[#990000]">
+                囍
+              </div>
+            </TextReveal>
 
-            <div>
+            <TextReveal effect="slideInRight" delay={0.18} trigger={isOpened}>
               <p className="text-[11px] font-medium tracking-wide text-[#990000]/80 md:text-xs">
                 {COUPLE_PROFILE.bride.role}
               </p>
               <p className="mt-1 font-serif text-[13px] font-bold uppercase leading-snug tracking-wide text-[#990000] sm:text-sm md:text-base">
                 {COUPLE_PROFILE.bride.fullName}
               </p>
-            </div>
+            </TextReveal>
           </div>
 
           {/* Scalloped / Notched-Corner Hero Portrait */}
           <motion.div
             initial={{ opacity: 0, scale: 0.94 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.7, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            animate={isOpened ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.94 }}
+            transition={{ duration: 0.85, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
             className="relative z-10 mx-auto mt-6 w-full max-w-[330px] md:max-w-[370px]"
           >
             {/* Outer scalloped notched-corner frame */}

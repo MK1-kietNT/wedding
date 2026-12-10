@@ -53,7 +53,7 @@ export function SongHyPanel({
   return (
     <div className={`relative mx-3 md:mx-8 ${className}`}>
       {/* Main cream card */}
-      <div className="relative rounded-t-2xl rounded-b-[28px] border-[1.5px] border-[#e8c987] bg-[#fdf9ec] px-3.5 pb-10 pt-8 text-[#990000] shadow-[0_14px_34px_rgba(35,0,0,0.28)] sm:px-6 md:px-10 md:pb-12 md:pt-10">
+      <div className="relative overflow-hidden rounded-t-2xl rounded-b-[28px] border-[1.5px] border-[#e8c987] bg-[#fdf9ec] px-3.5 pb-10 pt-8 text-[#990000] shadow-[0_14px_34px_rgba(35,0,0,0.28)] sm:px-6 md:px-10 md:pb-12 md:pt-10">
         {/* Inner delicate gold hairline */}
         <div
           aria-hidden="true"
@@ -133,10 +133,103 @@ export function ScrollReveal({
 }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 24 }}
+      initial={{ opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
+      viewport={{ once: false, amount: "some" }}
       transition={{ duration: 0.65, delay, ease: [0.22, 1, 0.36, 1] }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+export type TextMotionEffect =
+  | "slideInUp"
+  | "slideInDown"
+  | "slideInLeft"
+  | "slideInRight"
+  | "fadeInUp"
+  | "bounce";
+
+const TEXT_MOTION_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
+
+interface TextRevealProps {
+  children: ReactNode;
+  effect?: TextMotionEffect;
+  delay?: number;
+  duration?: number;
+  className?: string;
+  /**
+   * When provided (e.g. hero after OpeningGate), animates immediately when true
+   * instead of waiting for IntersectionObserver whileInView.
+   */
+  trigger?: boolean;
+}
+
+/**
+ * Reusable directional text entrance animation matching the mehappy.info style
+ * (slideInUp / slideInDown / slideInLeft / slideInRight / fadeInUp / bounce,
+ * default 1.3s smooth decelerate, replays whenever re-entering viewport).
+ */
+export function TextReveal({
+  children,
+  effect = "slideInUp",
+  delay = 0,
+  duration,
+  className = "",
+  trigger,
+}: TextRevealProps) {
+  const resolvedDuration = duration ?? (effect === "fadeInUp" ? 0.9 : 1.3);
+
+  const initialByEffect = {
+    slideInUp: { opacity: 0, y: 34 },
+    slideInDown: { opacity: 0, y: -30 },
+    slideInLeft: { opacity: 0, x: -42 },
+    slideInRight: { opacity: 0, x: 42 },
+    fadeInUp: { opacity: 0, y: 20 },
+    bounce: { opacity: 0, scale: 0.35 },
+  }[effect];
+
+  const animateByEffect =
+    effect === "bounce"
+      ? { opacity: [0, 1, 1, 1, 1], scale: [0.35, 1.14, 0.94, 1.04, 1] }
+      : { opacity: 1, x: 0, y: 0, scale: 1 };
+
+  const transition =
+    effect === "bounce"
+      ? {
+          duration: resolvedDuration,
+          delay,
+          times: [0, 0.35, 0.6, 0.82, 1],
+          ease: "easeOut" as const,
+        }
+      : {
+          duration: resolvedDuration,
+          delay,
+          ease: TEXT_MOTION_EASE,
+        };
+
+  if (trigger === false) {
+    return (
+      <motion.div
+        key="idle"
+        initial={initialByEffect}
+        animate={initialByEffect}
+        className={className}
+      >
+        {children}
+      </motion.div>
+    );
+  }
+
+  return (
+    <motion.div
+      key={trigger ? "active" : undefined}
+      initial={initialByEffect}
+      whileInView={animateByEffect}
+      viewport={{ once: false, amount: 0.12 }}
+      transition={transition}
       className={className}
     >
       {children}

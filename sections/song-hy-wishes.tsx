@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Trash2 } from "lucide-react";
 import type { GuestWish } from "@/types/wedding";
-import { FloralCornerArt, ScrollReveal } from "@/components/song-hy/motifs";
+import { FloralCornerArt, ScrollReveal, TextReveal } from "@/components/song-hy/motifs";
 
 interface SongHyWishesProps {
   wishes: GuestWish[];
@@ -105,9 +105,11 @@ export function SongHyWishes({
       <FloralCornerArt position="bottom-right" />
 
       <ScrollReveal className="relative z-10 mx-auto max-w-[460px]">
-        <h2 className="text-center font-serif text-xl font-bold uppercase tracking-[0.06em] text-[#ffe8a4] md:text-2xl">
-          Sổ Lưu Bút
-        </h2>
+        <TextReveal effect="slideInUp">
+          <h2 className="text-center font-serif text-xl font-bold uppercase tracking-[0.06em] text-[#ffe8a4] md:text-2xl">
+            Sổ Lưu Bút
+          </h2>
+        </TextReveal>
 
         {/* Compact Form */}
         <form onSubmit={handleSubmit} className="mt-5 space-y-3">
@@ -154,7 +156,7 @@ export function SongHyWishes({
               key={wish.id}
               initial={{ opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.1 }}
+              viewport={{ once: false, amount: 0.1 }}
               transition={{ duration: 0.4, delay: Math.min(idx * 0.05, 0.25) }}
               className="rounded-lg border border-[#ffe8a4]/35 bg-[#5e0404]/45 px-4 py-3 text-left"
             >

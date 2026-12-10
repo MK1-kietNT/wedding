@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import { CalendarPlus } from "lucide-react";
 import { COUPLE_PROFILE, RECEPTION_DETAILS } from "@/data/wedding";
-import { ScrollReveal, SongHyPanel } from "@/components/song-hy/motifs";
+import { ScrollReveal, SongHyPanel, TextReveal } from "@/components/song-hy/motifs";
 
 interface SongHyReceptionProps {
   onOpenRsvp: () => void;
@@ -60,70 +60,84 @@ export function SongHyReception({ onOpenRsvp }: SongHyReceptionProps) {
       <ScrollReveal>
         <SongHyPanel>
         <div className="text-center">
-          <h2 className="font-serif text-xl font-bold uppercase tracking-[0.04em] text-[#990000] md:text-2xl">
-            Thông Tin Tiệc Cưới
-          </h2>
+          <TextReveal effect="slideInDown">
+            <h2 className="font-serif text-xl font-bold uppercase tracking-[0.04em] text-[#990000] md:text-2xl">
+              Thông Tin Tiệc Cưới
+            </h2>
+          </TextReveal>
 
-          <p className="mt-3 text-xs font-semibold uppercase tracking-wider text-[#990000]/85">
-            Tiệc cưới sẽ diễn ra vào lúc:
-          </p>
+          <TextReveal effect="slideInUp" delay={0.08}>
+            <p className="mt-3 text-xs font-semibold uppercase tracking-wider text-[#990000]/85">
+              Tiệc cưới sẽ diễn ra vào lúc:
+            </p>
+          </TextReveal>
 
           {/* Date Block */}
-          <p className="mt-3 text-xs font-semibold uppercase tracking-wider text-[#990000]">
-            Giờ {RECEPTION_DETAILS.time} &nbsp;|&nbsp;{" "}
-            {RECEPTION_DETAILS.dayOfWeek}
-          </p>
+          <TextReveal effect="slideInUp" delay={0.12}>
+            <p className="mt-3 text-xs font-semibold uppercase tracking-wider text-[#990000]">
+              Giờ {RECEPTION_DETAILS.time} &nbsp;|&nbsp;{" "}
+              {RECEPTION_DETAILS.dayOfWeek}
+            </p>
+          </TextReveal>
 
           <div className="mt-2.5 flex items-center justify-center gap-4">
-            <span className="font-serif text-4xl font-bold leading-none text-[#990000] md:text-5xl">
-              {RECEPTION_DETAILS.day}
-            </span>
+            <TextReveal effect="slideInLeft">
+              <span className="inline-block font-serif text-4xl font-bold leading-none text-[#990000] md:text-5xl">
+                {RECEPTION_DETAILS.day}
+              </span>
+            </TextReveal>
             <span className="h-10 w-px bg-[#990000]/35" />
-            <div className="text-left text-xs font-bold uppercase leading-tight tracking-wider text-[#990000] md:text-sm">
-              <span className="block">Tháng {RECEPTION_DETAILS.month}</span>
-              <span className="block">{RECEPTION_DETAILS.year}</span>
-            </div>
+            <TextReveal effect="slideInRight">
+              <div className="text-left text-xs font-bold uppercase leading-tight tracking-wider text-[#990000] md:text-sm">
+                <span className="block">Tháng {RECEPTION_DETAILS.month}</span>
+                <span className="block">{RECEPTION_DETAILS.year}</span>
+              </div>
+            </TextReveal>
           </div>
 
-          <p className="mt-2 text-[11px] italic text-[#990000]/80 md:text-xs">
-            {RECEPTION_DETAILS.lunarDate}
-          </p>
+          <TextReveal effect="slideInUp">
+            <p className="mt-2 text-[11px] italic text-[#990000]/80 md:text-xs">
+              {RECEPTION_DETAILS.lunarDate}
+            </p>
+          </TextReveal>
 
           {/* 2-Column Mini Time Summary: ĐÓN KHÁCH | KHAI TIỆC */}
           <div className="mx-auto mt-5 grid max-w-xs grid-cols-2 divide-x divide-[#e8c987] rounded-xl border border-[#e8c987] bg-[#fffdf7]/90 py-3">
-            <div className="px-3">
+            <TextReveal effect="slideInLeft" className="px-3">
               <p className="text-[11px] font-semibold uppercase tracking-wider text-[#990000]/80">
                 Đón khách
               </p>
               <p className="mt-1 font-serif text-lg font-bold text-[#990000]">
                 {RECEPTION_DETAILS.welcomeTime}
               </p>
-            </div>
-            <div className="px-3">
+            </TextReveal>
+            <TextReveal effect="slideInRight" className="px-3">
               <p className="text-[11px] font-semibold uppercase tracking-wider text-[#990000]/80">
                 Khai tiệc
               </p>
               <p className="mt-1 font-serif text-lg font-bold text-[#990000]">
                 {RECEPTION_DETAILS.partyTime}
               </p>
-            </div>
+            </TextReveal>
           </div>
 
           {/* Countdown */}
-          <div className="mt-7">
+          <TextReveal effect="slideInUp" className="mt-7">
             <h3 className="font-serif text-lg font-bold uppercase tracking-[0.04em] text-[#990000] md:text-xl">
               Cùng Đếm Ngược
             </h3>
             <p className="mt-2 min-h-[24px] font-serif text-sm font-bold text-[#990000] md:text-base">
               {countdownText || "Đang tính thời gian..."}
             </p>
-          </div>
+          </TextReveal>
 
           {/* Mini Calendar: Tháng 12 / 2026 */}
           <div className="mx-auto mt-6 max-w-[320px] rounded-xl border border-[#e8c987] bg-white/80 p-4 shadow-sm">
-            <p className="font-script text-2xl text-[#990000]">
-              Tháng 12 / 2026
-            </p>
+            <TextReveal effect="slideInUp">
+              <p className="font-script text-2xl text-[#990000]">
+                Tháng 12 / 2026
+              </p>
+            </TextReveal>
 
             <div className="mt-3 grid grid-cols-7 gap-1 text-center text-[11px] font-bold text-[#990000]/80">
               {WEEKDAYS.map((day) => (

@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { COUPLE_PROFILE } from "@/data/wedding";
-import { SongHyEmblem } from "./motifs";
+import { SongHyEmblem, TextReveal } from "./motifs";
 
 interface OpeningGateProps {
   onOpen: () => void;
@@ -67,25 +67,28 @@ export function OpeningGate({ onOpen }: OpeningGateProps) {
         </motion.div>
 
         {/* Couple Names in Pinyon Script */}
-        <motion.h1
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.28 }}
+        <h1
           style={{ fontFamily: "var(--font-gate-script), cursive" }}
           className="relative z-10 mt-6 text-[44px] font-normal leading-[1.18] tracking-normal text-[#ffe8a4] drop-shadow-sm sm:text-[50px]"
         >
-          <span className="block">{COUPLE_PROFILE.groom.firstName}</span>
-          <span className="my-1 block text-2xl font-normal text-[#ffe8a4]/85">
-            &amp;
-          </span>
-          <span className="block">{COUPLE_PROFILE.bride.firstName}</span>
-        </motion.h1>
+          <TextReveal effect="slideInLeft" delay={0.22} duration={1.1} trigger>
+            <span className="block">{COUPLE_PROFILE.groom.firstName}</span>
+          </TextReveal>
+          <TextReveal effect="bounce" delay={0.35} duration={1.1} trigger>
+            <span className="my-1 block text-2xl font-normal text-[#ffe8a4]/85">
+              &amp;
+            </span>
+          </TextReveal>
+          <TextReveal effect="slideInRight" delay={0.22} duration={1.1} trigger>
+            <span className="block">{COUPLE_PROFILE.bride.firstName}</span>
+          </TextReveal>
+        </h1>
 
         {/* Ornamental Divider */}
         <motion.div
           initial={{ scaleX: 0, opacity: 0 }}
           animate={{ scaleX: 1, opacity: 1 }}
-          transition={{ duration: 0.5, delay: 0.4 }}
+          transition={{ duration: 0.65, delay: 0.4 }}
           className="relative z-10 my-5 flex items-center justify-center gap-3"
         >
           <span className="h-px w-12 bg-[#ffe8a4]/40" />
@@ -94,19 +97,14 @@ export function OpeningGate({ onOpen }: OpeningGateProps) {
         </motion.div>
 
         {/* Date & Thân Mời */}
-        <motion.div
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.5 }}
-          className="relative z-10"
-        >
+        <TextReveal effect="slideInUp" delay={0.48} duration={1.1} trigger className="relative z-10">
           <p className="text-sm font-medium tracking-[0.12em] text-[#fdf9ec]">
             {COUPLE_PROFILE.weddingDateDisplay}
           </p>
           <p className="mt-2 text-xs font-medium uppercase tracking-[0.22em] text-[#ffe8a4]/90">
             Thân Mời
           </p>
-        </motion.div>
+        </TextReveal>
 
         {/* Pill CTA Button with Shimmer */}
         <motion.div

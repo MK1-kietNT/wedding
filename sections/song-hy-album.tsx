@@ -7,7 +7,7 @@ import { ChevronLeft, ChevronRight, Expand } from "lucide-react";
 import Lightbox from "yet-another-react-lightbox";
 import "yet-another-react-lightbox/styles.css";
 import { GALLERY_PHOTOS } from "@/data/wedding";
-import { ScrollReveal } from "@/components/song-hy/motifs";
+import { ScrollReveal, TextReveal } from "@/components/song-hy/motifs";
 
 const AUTOPLAY_INTERVAL_MS = 3000;
 
@@ -70,9 +70,11 @@ export function SongHyAlbum() {
       onMouseLeave={() => setIsPaused(false)}
     >
       <ScrollReveal>
-        <h2 className="font-serif text-xl font-bold uppercase tracking-[0.08em] text-[#ffe8a4] md:text-2xl">
-          Album Ảnh
-        </h2>
+        <TextReveal effect="slideInUp">
+          <h2 className="font-serif text-xl font-bold uppercase tracking-[0.08em] text-[#ffe8a4] md:text-2xl">
+            Album Ảnh
+          </h2>
+        </TextReveal>
         <div className="mx-auto mt-2 h-px w-16 bg-[#ffe8a4]/45" />
       </ScrollReveal>
 
@@ -143,12 +145,15 @@ export function SongHyAlbum() {
 
               {/* Subtle bottom gradient + caption pill */}
               <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent px-3 pb-3 pt-8 text-center">
-                <p
+                <motion.p
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
                   style={{ fontFamily: "var(--font-gate-script), cursive" }}
                   className="text-xl font-normal tracking-wide text-[#ffe8a4] drop-shadow-sm md:text-2xl"
                 >
                   {activePhoto.caption}
-                </p>
+                </motion.p>
               </div>
 
               {/* Expand hint icon */}

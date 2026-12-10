@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { ExternalLink, MapPin } from "lucide-react";
 import { RECEPTION_DETAILS } from "@/data/wedding";
-import { FloralCornerArt, ScrollReveal } from "@/components/song-hy/motifs";
+import { FloralCornerArt, ScrollReveal, TextReveal } from "@/components/song-hy/motifs";
 
 const VENUE_TABS = [
   {
@@ -40,9 +40,11 @@ export function SongHyVenue() {
       <FloralCornerArt position="top-right" />
 
       <ScrollReveal className="relative z-10 mx-auto max-w-[460px]">
-        <h3 className="font-serif text-lg font-bold uppercase tracking-[0.06em] text-[#ffe8a4] md:text-xl">
-          Tiệc Cưới Sẽ Tổ Chức Tại
-        </h3>
+        <TextReveal effect="slideInUp">
+          <h3 className="font-serif text-lg font-bold uppercase tracking-[0.06em] text-[#ffe8a4] md:text-xl">
+            Tiệc Cưới Sẽ Tổ Chức Tại
+          </h3>
+        </TextReveal>
 
         {/* Nhà Trai / Nhà Gái Switcher */}
         <div className="mx-auto mt-4 inline-grid grid-cols-2 gap-1.5 rounded-full border border-[#ffe8a4]/35 bg-[#5e0404]/70 p-1">
@@ -65,12 +67,12 @@ export function SongHyVenue() {
           })}
         </div>
 
-        <div className="mt-4 space-y-1 text-white">
+        <TextReveal key={currentVenue.id} effect="slideInUp" duration={0.9} className="mt-4 space-y-1 text-white">
           <p className="text-base font-semibold">{currentVenue.venueName}</p>
           <p className="text-xs text-[#fdf9ec]/85 md:text-sm">
             {currentVenue.venueAddress}
           </p>
-        </div>
+        </TextReveal>
 
         <div className="mt-5 overflow-hidden rounded-xl border border-[#ffe8a4]/40 bg-[#5e0404] shadow-lg">
           <iframe

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence } from "framer-motion";
+import { AnimatePresence, MotionConfig } from "framer-motion";
 import { Volume2, VolumeX } from "lucide-react";
 import { MUSIC_TRACK } from "@/data/wedding";
 import type { GuestWish } from "@/types/wedding";
@@ -43,6 +43,7 @@ export function WeddingExperience({ initialWishes }: WeddingExperienceProps) {
   };
 
   return (
+    <MotionConfig reducedMotion="user">
     <div className="min-h-screen bg-white">
       <AnimatePresence>
         {!isOpened && <OpeningGate onOpen={handleOpenInvitation} />}
@@ -52,7 +53,7 @@ export function WeddingExperience({ initialWishes }: WeddingExperienceProps) {
 
       {/* Centered Song Hỷ V2 Đỏ Column */}
       <main className="mx-auto min-h-screen w-full max-w-[480px] overflow-hidden bg-[#7a0808] font-serif shadow-[0_0_50px_rgba(0,0,0,0.18)] md:max-w-[780px] md:border-x md:border-[#ffe8a4]/25">
-        <SongHyHero />
+        <SongHyHero isOpened={isOpened} />
         <SongHyCeremony />
         <SongHyAlbum />
         <SongHyReception onOpenRsvp={() => setRsvpOpen(true)} />
@@ -96,5 +97,6 @@ export function WeddingExperience({ initialWishes }: WeddingExperienceProps) {
 
       <GiftModal isOpen={giftOpen} onClose={() => setGiftOpen(false)} />
     </div>
+    </MotionConfig>
   );
 }
